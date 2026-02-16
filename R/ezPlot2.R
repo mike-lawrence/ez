@@ -243,29 +243,31 @@ function(
 			p = paste(p,"\n)",sep='')
 		}
 		if(do_lines){
-			p = paste(p,"+\ngeom_line(\n\tdata = cells\n\t, mapping = aes(\n\t\tx = I(as.numeric(",x,"))\n\t\t, y = value",sep='')
+			p = paste(p,"+\ngeom_line(\n\tdata = cells\n\t, mapping = aes(\n\t\tx = ",x, "\n\t\t, y = value",sep='')
 			if(!is.null(split)){
-				p = paste(p,"\n\t\t, colour = ",split,"\n\t\t, linetype = ",split,sep='')
+				p = paste(p,"\n\t\t, colour = ",split, "\n\t\t, group = ", split, "\n\t\t, linetype = ",split,sep='')
+			}else{
+			  p = paste(p,"\n\t\t, group = ", 1, "\n\t\t, linetype = ",split,sep='')
 			}
 			p = paste(p,"\n\t)\n\t, alpha = ",line_alpha,"\n)",sep='')
 		}
 		if(!is.null(row)){
 			if(!is.null(col)){
 				if(y_free){
-					p = paste(p,"+\nfacet_grid(\n\tfacets = ",row," ~ ",col,"\n\t, scales = 'free_y'\n)",sep='')
+					p = paste(p,"+\nfacet_grid(\n\t",row," ~ ",col,"\n\t, scales = 'free_y'\n)",sep='')
 				}else{
-					p = paste(p,"+\nfacet_grid(\n\tfacets = ",row," ~ ",col,"\n)",sep='')
+					p = paste(p,"+\nfacet_grid(\n\t",row," ~ ",col,"\n)",sep='')
 				}
 			}else{
 				if(y_free){
-					p = paste(p,"+\nfacet_grid(\n\tfacets = ",row," ~ .\n\t, scales = 'free_y'\n)",sep='')
+					p = paste(p,"+\nfacet_grid(\n\t",row," ~ .\n\t, scales = 'free_y'\n)",sep='')
 				}else{
-					p = paste(p,"+\nfacet_grid(\n\tfacets = ",row," ~ .\n)",sep='')
+					p = paste(p,"+\nfacet_grid(\n\t",row," ~ .\n)",sep='')
 				}
 			}
 		}else{
 			if(!is.null(col)){
-				p = paste(p,"+\nfacet_grid(\n\tfacets = . ~ ",col,"\n\t, scales = 'free_y'\n)",sep='')
+				p = paste(p,"+\nfacet_grid(\n\t. ~ ",col,"\n\t, scales = 'free_y'\n)",sep='')
 			}
 		}
 		if(str_detect(p,"alpha = CI")){

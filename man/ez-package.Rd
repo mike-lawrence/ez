@@ -9,13 +9,13 @@ This package facilitates easy analysis of factorial experiments, including purel
 \tabular{ll}{
 Package: \tab ez\cr
 Type: \tab Package\cr
-Version: \tab 4.4-0\cr
+Version: \tab 4.5-0\cr
 Date: \tab 2016-11-01\cr
 License: \tab GPL-3\cr
 LazyLoad: \tab yes\cr
 }
 This package contains several useful functions:
-\itemize{
+\describe{
 \item{\code{\link{ezANOVA}}}{ Provides simple interface to ANOVA, including assumption checks.}
 \item{\code{\link{ezBoot}}}{ Computes bootstrap resampled cell means or lmer predictions}
 \item{\code{\link{ezCor}}}{ Function to plot a correlation matrix with scatterplots, linear fits, and univariate density plots}
@@ -35,7 +35,7 @@ This package also contains two data sets:
 }
 \author{
 Michael A. Lawrence \email{mike.lwrnc@gmail.com}\cr
-Visit the \code{ez} development site at \url{http://github.com/mike-lawrence/ez}\cr
+Visit the \code{ez} development site at \url{https://github.com/mike-lawrence/ez}\cr
 for the bug/issue tracker and the link to the mailing list.
 }
 \seealso{

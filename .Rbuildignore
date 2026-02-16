@@ -3,3 +3,8 @@
 .DS_Store
 .Rapp.history
 ^cran-comments\.md$
+^.*\.Rproj$
+^\.Rproj\.user$
+^README\.Rmd$
+^\.github$
+^CRAN-SUBMISSION$

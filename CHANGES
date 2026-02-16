@@ -1,3 +1,13 @@
+4.5 
+fixes to bring ez back on CRAN:
+- Based on open pull-request by villegar (https://github.com/mike-lawrence/ez/pull/74)
+  - Merge maintainer and author into Authors@R 
+  - Replace call to itemize by describe, as the former won't accept the \item{label}{description} style for entries. This results in a note with a new CRAN check
+- removing the `facet` argument of `facet_grid()` which was deprecated in ggplot 2.2.0 (https://github.com/mike-lawrence/ez/issues/73)
+- changing `aes_string()` to `aes()`, as the former was was deprecated in ggplot2 3.0.0
+- changing `size` argument in `geom_rect()` to `linewidth`, avoiding a deprecation warning
+None of these changes should affect user interaction
+
 4.4
 - eliminated warning about "show.guide" with plots
 - ensured compatibility with ggplot2 v2.2
